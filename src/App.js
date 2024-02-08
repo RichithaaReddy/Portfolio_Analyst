@@ -18,7 +18,7 @@ const ProfessionalExperience = () => {
   const [selectedExperience, setSelectedExperience] = useState(null);
 
   const experiences = [
-    { company: 'Provast', role: 'Front End Developer', description: 'A team of 6 developers, building the entire version 2 of this startup companyContributing as a Full Stack Developer for constructing "Resume-Builder" and "job portal".Benefiting 1600+ users from 2 different colleges.' },
+    { company: 'Provast', role: 'Front End Developer', description: 'A team of 6 developers, building the entire version 2 of this startup companyContributing as a Front End Developer for constructing "Resume-Builder" and "job portal".Benefiting 1600+ users from 2 different colleges.' },
     { company: 'Salesforce', role: 'Developer', description: 'Gained practical knowledge and skills on Salesforce Environment.Designed a HIV website utilizing this platform' },
     { company: 'TTPOC', role: 'Front End Developer', description: 'Developing web pages from scratch as a freelance web developer, utilizing HTML, CSS, and JavaScript.Building a live application of TTPOC utilized by all placement officers across Telangana.' },
   ];
