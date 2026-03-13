@@ -6,6 +6,7 @@ import CertificationsSection from "./certificates";
 import ProfessionalExperience from "./ProfessionalExperience";
 import Skills from "./Skills";
 import Details from "./Details";
+import ContactMe from "./ContactMe";
 
 function App() {
   const [scrollY, setScrollY] = useState(0);
@@ -21,7 +22,7 @@ function App() {
     <div className="App min-h-screen">
 
       {/* HERO IMAGE */}
-      <div className="relative w-full h-screen overflow-hidden">
+      <div className="relative w-full h-full overflow-hidden">
         <div
           className="w-full h-full bg-cover bg-center fixed"
           style={{
@@ -84,6 +85,7 @@ function App() {
 
         {/* RIGHT COLUMN */}
         <div>
+
           <div className="backdrop-blur-lg bg-white/60 mt-2 p-8 rounded-lg shadow-lg">
             <ProfessionalExperience />
           </div>
@@ -95,12 +97,18 @@ function App() {
             <ProjectSection />
           </div>
 
-          <div className="backdrop-blur-lg bg-white/60 my-2 p-4 rounded-lg shadow-lg">
+          <div className="backdrop-blur-lg bg-white/60 my-2 p-3 rounded-lg shadow-lg">
             <h2 className="text-3xl font-bold mb-4 text-gray-800 font-serif tracking-wider">
               Certifications
             </h2>
             <CertificationsSection />
           </div>
+
+          {/* CONTACT ME */}
+          <div className="backdrop-blur-lg bg-white/60 my-2 p-3 rounded-lg shadow-lg">
+            <ContactMe />
+          </div>
+
         </div>
 
       </div>

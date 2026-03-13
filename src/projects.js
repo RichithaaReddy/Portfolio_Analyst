@@ -1,4 +1,3 @@
-// Projects.js
 import React, { useState } from "react";
 import { FaGithub, FaExternalLinkAlt, FaTimes } from "react-icons/fa";
 
@@ -9,138 +8,170 @@ const ProjectSection = () => {
     {
       projectName: "AcademeAdvice Hub",
       description:
-        "Random Forest Classifier predicts students' semester outcomes. Helps early identification of at-risk students. Accuracy: 89.6%",
+        "Random Forest model predicting students at risk with 89.6% accuracy.",
       techStack: ["Python", "Machine Learning"],
       image:
-        "https://images.unsplash.com/photo-1590608897129-79f2be2b1484?auto=format&fit=crop&w=800&q=80",
-      github: "https://github.com/yourusername/AcademeAdviceHub",
+        "https://res.cloudinary.com/dvcc1dknd/image/upload/v1773348275/Screenshot_2026-03-12_163258_pg73cl.png",
+      github: "#",
       live: "#",
     },
     {
       projectName: "College Management System",
       description:
-        "NextJS + Tailwind app for colleges: circular distribution, leave submission, attendance tracking.",
-      techStack: ["NextJS", "Tailwind CSS"],
+        "NextJS + Tailwind app for attendance, circulars and leave system.",
+      techStack: ["NextJS", "Tailwind"],
       image:
-        "https://images.unsplash.com/photo-1581090700227-67c6c1e07f4e?auto=format&fit=crop&w=800&q=80",
-      github: "https://github.com/yourusername/CollegeManagementSystem",
+        "https://res.cloudinary.com/dvcc1dknd/image/upload/v1773348267/Screenshot_2026-03-12_164336_zmrzxy.png",
+      github: "#",
       live: "#",
     },
     {
       projectName: "Pomegranate Disease Detection",
       description:
-        "Web app helps farmers detect pomegranate fruit diseases using YOLOv8. Localization & classification included.",
+        "YOLOv8 model detecting fruit diseases using computer vision.",
       techStack: ["Python", "Deep Learning", "Streamlit"],
       image:
-        "https://images.unsplash.com/photo-1571047279780-9c6f2c6e28e7?auto=format&fit=crop&w=800&q=80",
-      github: "https://github.com/yourusername/PomegranateDiseaseDetection",
+        "https://res.cloudinary.com/dvcc1dknd/image/upload/v1773292467/Pomo_detetion_smou2b.png",
+      github: "#",
       live: "#",
     },
   ];
 
   return (
-    <div className="w-full flex my-7 flex-col items-center gap-10">
+    <div className="w-full py-6">
 
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
 
-      <div className="grid md:grid-cols-3 gap-6 w-full">
         {projects.map((project, index) => (
           <div
             key={index}
-            className="bg-white/60 backdrop-blur-lg rounded-3xl shadow-lg border border-white/30 overflow-hidden cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-2xl"
-            onClick={() => setSelectedProject(index)}
+            onClick={() => setSelectedProject(project)}
+            className="group relative rounded-xl overflow-hidden cursor-pointer shadow-md hover:shadow-2xl transition duration-300"
           >
-            {/* Image */}
-            {project.image && (
-              <img
-                src={project.image}
-                alt={project.projectName}
-                className="w-full h-48 object-cover rounded-t-3xl"
-              />
-            )}
 
-            <div className="p-5">
-              <h3 className="text-lg md:text-xl font-bold text-blue-700">
+            {/* Image */}
+            <img
+              src={project.image}
+              alt={project.projectName}
+              className="w-full h-64 object-cover transition duration-500 group-hover:scale-110"
+            />
+
+            {/* Gradient overlay */}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+
+            {/* Icons */}
+            <div className="absolute top-4 right-4 flex gap-2 z-10">
+
+              <a
+                href={project.github}
+                onClick={(e) => e.stopPropagation()}
+                className="bg-black/40 backdrop-blur text-white p-2 rounded-full hover:bg-black/60 transition"
+              >
+                <FaGithub size={14} />
+              </a>
+
+              <a
+                href={project.live}
+                onClick={(e) => e.stopPropagation()}
+                className="bg-black/40 backdrop-blur text-white p-2 rounded-full hover:bg-black/60 transition"
+              >
+                <FaExternalLinkAlt size={12} />
+              </a>
+
+            </div>
+
+            {/* Bottom project info */}
+            <div className="absolute bottom-0 p-5 text-white z-10">
+
+              <h3 className="text-lg font-semibold">
                 {project.projectName}
               </h3>
 
-              <div className="flex flex-wrap gap-2 mt-2">
+              <p className="text-sm text-gray-200 mt-1 line-clamp-2">
+                {project.description}
+              </p>
+
+              <div className="flex flex-wrap gap-2 mt-3">
                 {project.techStack.map((tech, i) => (
                   <span
                     key={i}
-                    className="bg-blue-100 text-blue-900 px-2 py-1 rounded-full text-xs font-medium"
+                    className="text-xs bg-white/20 px-2 py-1 rounded"
                   >
                     {tech}
                   </span>
                 ))}
               </div>
+
             </div>
+
           </div>
         ))}
+
       </div>
 
-      {/* Modal / Popup */}
-      {selectedProject !== null && (
-        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex justify-center items-center z-50 p-4">
-          <div className="bg-white rounded-3xl max-w-lg w-full p-6 relative shadow-2xl animate-fadeInUp">
-            {/* Close Button */}
+      {/* Modal */}
+      {selectedProject && (
+        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+
+          <div className="bg-white rounded-xl max-w-xl w-full p-6 relative animate-[fadeIn_.25s_ease]">
+
+            {/* Close */}
             <button
               onClick={() => setSelectedProject(null)}
-              className="absolute top-4 right-4 text-gray-600 hover:text-gray-900 transition"
+              className="absolute top-4 right-4 text-gray-500 hover:text-black"
             >
-              <FaTimes size={20} />
+              <FaTimes />
             </button>
 
-            {/* Project Image */}
-            {projects[selectedProject].image && (
-              <img
-                src={projects[selectedProject].image}
-                alt={projects[selectedProject].projectName}
-                className="w-full h-56 object-cover rounded-2xl mb-4"
-              />
-            )}
+            {/* Image */}
+            <img
+              src={selectedProject.image}
+              alt={selectedProject.projectName}
+              className="w-full h-56 object-cover rounded-lg mb-5"
+            />
 
-            <h3 className="text-2xl font-bold text-blue-700 mb-2">
-              {projects[selectedProject].projectName}
+            <h3 className="text-xl font-semibold mb-2">
+              {selectedProject.projectName}
             </h3>
 
-            <div className="flex flex-wrap gap-2 mb-4">
-              {projects[selectedProject].techStack.map((tech, i) => (
+            <p className="text-gray-600 text-sm mb-4">
+              {selectedProject.description}
+            </p>
+
+            <div className="flex flex-wrap gap-2 mb-5">
+              {selectedProject.techStack.map((tech, i) => (
                 <span
                   key={i}
-                  className="bg-blue-100 text-blue-900 px-2 py-1 rounded-full text-xs font-medium"
+                  className="text-xs bg-gray-100 px-2 py-1 rounded"
                 >
                   {tech}
                 </span>
               ))}
             </div>
 
-            <p className="text-gray-700 mb-4">{projects[selectedProject].description}</p>
+            <div className="flex gap-6 text-sm font-medium">
 
-            <div className="flex gap-4">
-              {projects[selectedProject].github && (
-                <a
-                  href={projects[selectedProject].github}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex items-center gap-2 text-gray-700 hover:text-gray-900 font-medium transition"
-                >
-                  <FaGithub /> GitHub
-                </a>
-              )}
-              {projects[selectedProject].live && (
-                <a
-                  href={projects[selectedProject].live}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex items-center gap-2 text-gray-700 hover:text-gray-900 font-medium transition"
-                >
-                  <FaExternalLinkAlt /> Live
-                </a>
-              )}
+              <a
+                href={selectedProject.github}
+                className="flex items-center gap-2 hover:text-black"
+              >
+                <FaGithub /> Code
+              </a>
+
+              <a
+                href={selectedProject.live}
+                className="flex items-center gap-2 hover:text-black"
+              >
+                <FaExternalLinkAlt /> Demo
+              </a>
+
             </div>
+
           </div>
+
         </div>
       )}
+
     </div>
   );
 };
